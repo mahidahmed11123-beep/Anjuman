@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>এডমিন প্যানেল — আঞ্জুমান আছিরগঞ্জ শাখা</title>
+<script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-auth-compat.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0b4a38;--gs:#ecdcae;--gold:#b8892f;--bg:#f4f6f4;--card:#fff;--b:#dfe5e0;--t:#22302a;--m:#6d766f;--red:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font-family:'Noto Sans Bengali',sans-serif;font-size:14px}
+header{background:var(--g);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px;border-bottom:3px solid var(--gold);flex-wrap:wrap}
+header b{font-size:16px;flex:1}
+header a{color:var(--gs);font-size:13px}
+header button{background:none;border:1px solid var(--gs);color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;font-family:inherit}
+main{max-width:1100px;margin:auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--b);border-radius:12px;padding:16px;margin-bottom:14px}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button{flex:1;min-width:120px;padding:10px;border:0;border-radius:9px;background:#e4ebe6;color:var(--m);font-weight:700;cursor:pointer;font-family:inherit}
+.tabs button.on{background:var(--g);color:#fff}
+.pane{display:none}
+.bar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+input,select,textarea{padding:9px 10px;border:1px solid var(--b);border-radius:8px;font-family:inherit;font-size:14px;background:#fff;min-width:0}
+input[type=text],input[type=email],input[type=password],input[type=number],input[type=tel],input[type=url]{width:100%}
+.bar input{flex:1;min-width:180px}
+.btn{background:var(--g);color:#fff;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;font-family:inherit;font-weight:700}
+.btn.o{background:#fff;color:var(--g);border:1px solid var(--g)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lab{font-size:12px;color:var(--m);font-weight:600;display:block;margin:0 0 3px}
+.wrap{overflow-x:auto;border:1px solid var(--b);border-radius:10px}
+table{border-collapse:collapse;width:100%;background:#fff;min-width:900px}
+th,td{border-bottom:1px solid var(--b);padding:6px 5px;text-align:center;white-space:nowrap}
+th{background:var(--g);color:#fff;font-weight:600}
+td.nm{text-align:left}
+.sm{font-size:11.5px;color:var(--m)}
+.tg{border:0;width:30px;height:28px;border-radius:6px;cursor:pointer;font-weight:700;font-size:14px}
+.tg.y{background:#e3f4e8;color:#1b8a3a}.tg.n{background:#fbe7e4;color:var(--red)}
+.act button{border:1px solid var(--b);background:#fff;border-radius:6px;padding:4px 8px;cursor:pointer;font-family:inherit;font-size:12px}
+.act .del,.del{color:var(--red);border:1px solid #f0c4bd;background:#fff;border-radius:6px;padding:6px 8px;cursor:pointer;font-family:inherit;font-size:12px}
+tfoot td{background:#eef4f0;font-size:11.5px;font-weight:700}
+.empty{text-align:center;color:var(--m);padding:20px}
+#login{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:16px}
+#login .card{width:min(380px,100%)}
+#lerr{color:var(--red);font-size:13px;min-height:18px;margin-top:8px}
+#app{display:none}
+.hint{font-size:12px;color:var(--m);margin-top:6px}
+.post{border-left:4px solid var(--gold);padding-left:4px}
+.crow{display:grid;grid-template-columns:1fr 1fr 1.3fr auto;gap:6px;margin-bottom:6px}
+.crow input{width:100%}
+.ptitle{margin:0 0 8px;color:var(--g);font-size:15px}
+.sub{font-size:12px;color:var(--m);font-weight:600;margin:8px 0 4px}
+@media(max-width:600px){.crow{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}}
+</style></head>
+<body>
+<div id="login"><div class="card">
+ <h3 style="margin-top:0;color:var(--g)">এডমিন লগইন</h3>
+ <label class="lab">ইমেইল</label><input id="em" type="email" autocomplete="username">
+ <label class="lab" style="margin-top:10px">পাসওয়ার্ড</label><input id="pw" type="password" autocomplete="current-password" onkeypress="if(event.key==='Enter')login()">
+ <button class="btn" style="width:100%;margin-top:14px" onclick="login()">লগইন</button>
+ <div id="lerr"></div>
+</div></div>
+
+<div id="app">
+<header><b>আঞ্জুমান — এডমিন প্যানেল</b><a href="index.html">সাইট দেখুন</a><button onclick="logout()">লগআউট</button></header>
+<main>
+ <div class="tabs">
+  <button class="on" onclick="tab(0)">কমিটি</button>
+  <button onclick="tab(1)">সদস্য ও চাঁদা</button>
+  <button onclick="tab(2)">সাইট সেটিংস</button>
+ </div>
+
+ <!-- ১. কমিটি -->
+ <section class="pane" id="p0" style="display:block">
+  <div class="card" style="background:#fdfbf4">
+   <b style="color:var(--g)">নিয়ম:</b> প্রতিটি পদে একজন <b>মূল</b> ব্যক্তি থাকবেন। তারপর যতজন ইচ্ছা সহ-পদ যোগ করা যাবে। খালি নাম সেভ হবে না।
+  </div>
+  <div id="cBox"></div>
+  <div class="card" style="text-align:center"><button class="btn" onclick="saveCommittee()">কমিটি সেভ করুন</button></div>
+ </section>
+
+ <!-- ২. সদস্য ও চাঁদা -->
+ <section class="pane" id="p1">
+  <div class="card">
+   <div class="bar">
+    <input id="search" type="text" placeholder="নাম, পদবি বা ফোন দিয়ে খুঁজুন..." oninput="renderMembers()">
+    <button class="btn" onclick="openForm()">+ নতুন সদস্য</button>
+   </div>
+   <div id="form" class="card" style="display:none;background:#fbfdfb">
+    <h4 id="formTtl" style="margin:0 0 10px;color:var(--g)"></h4>
+    <div class="grid2">
+     <div><label class="lab">নাম *</label><input id="fName" type="text"></div>
+     <div><label class="lab">ফোন নম্বর</label><input id="fPhone" type="tel"></div>
+     <div><label class="lab">পদবি / দায়িত্ব</label><input id="fDes" type="text"></div>
+     <div><label class="lab">মাসিক চাঁদা (টাকা)</label><input id="fChanda" type="number" min="0"></div>
+     <div style="grid-column:1/-1"><label class="lab">ঠিকানা</label><input id="fAddr" type="text"></div>
+     <div style="grid-column:1/-1"><label class="lab">অন্যান্য তথ্য / মন্তব্য</label><input id="fNote" type="text"></div>
+    </div>
+    <label class="lab" style="margin-top:10px">পরিশোধিত মাসসমূহ</label>
+    <div id="fPaid" class="grid2" style="grid-template-columns:repeat(6,1fr);font-size:13px"></div>
+    <div style="margin-top:14px;display:flex;gap:8px">
+     <button class="btn" onclick="saveMember()">সেভ করুন</button>
+     <button class="btn o" onclick="closeForm()">বাতিল</button>
+    </div>
+   </div>
+   <div class="wrap" style="margin-top:10px"><table>
+    <thead><tr><th>ক্রম</th><th style="text-align:left">নাম</th><th>চাঁদা</th><th id="mh"></th><th>কার্যক্রম</th></tr></thead>
+    <tbody id="mbody"></tbody>
+    <tfoot><tr id="sumTr"></tr></tfoot>
+   </table></div>
+   <div class="hint">✔/✘ ঘরে ক্লিক করলে সরাসরি পরিশোধ বদলাবে। মোট সদস্য: <b id="mcount">০</b></div>
+  </div>
+ </section>
+
+ <!-- ৩. সেটিংস -->
+ <section class="pane" id="p2">
+  <div class="card">
+   <h3 style="margin-top:0;color:var(--g)">সাইটের সেটিংস</h3>
+   <label class="lab">সংগঠনের নাম</label><input id="sTitle" type="text">
+   <label class="lab" style="margin-top:10px">শাখার নাম</label><input id="sSub" type="text">
+   <label class="lab" style="margin-top:10px">লোগো / আইকনের ছবির লিংক (https)</label><input id="sLogo" type="url">
+   <div class="hint">আইকন বানানোর পর সেই ছবির লিংক এখানে বসালে সাইটে লোগো হিসেবে দেখাবে।</div>
+   <button class="btn" style="margin-top:12px" onclick="saveSettings()">সেভ করুন</button>
+  </div>
+ </section>
+</main>
+</div>
+
+<script>
+if(typeof firebase==="undefined"){document.body.insertAdjacentHTML("afterbegin","<p style='color:#c0392b;padding:12px'>Firebase লোড হয়নি। ইন্টারনেট সংযোগ বা ফাইলের সংযোগ দেখুন।</p>")}
+
+firebase.initializeApp({apiKey:"AIzaSyC5yf99Pc3Qsd13usrBIVFDvvCEqZw9HTg",authDomain:"talamiz-e7f5c.firebaseapp.com",projectId:"talamiz-e7f5c",storageBucket:"talamiz-e7f5c.firebasestorage.app",messagingSenderId:"1090856064556",appId:"1:1090856064556:web:da1e0e5d1fc547dfcbe389",measurementId:"G-E0WF7BEX88"});
+const auth=firebase.auth(),db=firebase.firestore();
+const $=id=>document.getElementById(id);
+const BD='০১২৩৪৫৬৭৮৯';
+const nb=v=>String(v??'').replace(/\d/g,x=>BD[x]);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const BNM=['জানু','ফেব্রু','মার্চ','এপ্রি','মে','জুন','জুলা','আগ','সেপ্টে','অক্টো','নভে','ডিসে'];
+const MONTHS=[];for(let i=0;i<12;i++){const d=new Date(2026,9+i,1);MONTHS.push({key:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`,label:BNM[d.getMonth()]+' '+nb(d.getFullYear())})}
+$('mh').innerHTML=MONTHS.map(m=>`<th>${m.label}</th>`).join('');
+
+/* কমিটির পদের ক্রম: [মূল পদ, সহ-পদ] */
+const POSTS=[
+ ['সভাপতি','সহ-সভাপতি'],
+ ['সাধারণ সম্পাদক','সহ-সাধারণ সম্পাদক'],
+ ['সাংগঠনিক সম্পাদক','সহ-সাংগঠনিক সম্পাদক'],
+ ['প্রচার সম্পাদক','সহ-প্রচার সম্পাদক'],
+ ['অর্থ সম্পাদক','সহ-অর্থ সম্পাদক'],
+ ['অফিস সম্পাদক','সহ-অফিস সম্পাদক'],
+ ['প্রশিক্ষণ সম্পাদক','সহ-প্রশিক্ষণ সম্পাদক'],
+ ['শিক্ষা ও সাংস্কৃতিক সম্পাদক','সহ-শিক্ষা ও সাংস্কৃতিক সম্পাদক'],
+ ['তথ্য প্রযুক্তি সম্পাদক','সহ-তথ্য প্রযুক্তি সম্পাদক']
+];
+
+let MEM=[],SET={},COM=null,listening=false,editId=null;
+
+/* ---------- লগইন ---------- */
+auth.onAuthStateChanged(async u=>{
+ if(!u){$('login').style.display='flex';$('app').style.display='none';return}
+ let ok=false;
+ try{
+  const d=await db.doc('anjuman/admins').get();
+  ok=d.exists&&Array.isArray(d.data().uids)&&d.data().uids.includes(u.uid);
+ }catch(e){ok=false}
+ if(ok){$('login').style.display='none';$('app').style.display='block';startListeners()}
+ else{auth.signOut();$('lerr').textContent='এই অ্যাকাউন্টের এডমিন অনুমতি নেই।';$('login').style.display='flex';$('app').style.display='none'}
+});
+async function login(){
+ try{
+  await auth.signInWithEmailAndPassword($('em').value.trim(),$('pw').value);
+  $('lerr').textContent='';
+ }catch(e){$('lerr').textContent='ইমেইল বা পাসওয়ার্ড ঠিক নেই।'}
+}
+function logout(){auth.signOut()}
+
+/* ---------- ডেটা শোনা ---------- */
+function startListeners(){
+ if(listening)return;listening=true;
+ db.collection('anjuman_members').onSnapshot(s=>{
+  MEM=[];s.forEach(d=>MEM.push({id:d.id,...d.data()}));
+  MEM.sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));renderMembers();
+ });
+ db.collection('anjuman').doc('committee').onSnapshot(d=>{
+  const saved=d.exists&&Array.isArray(d.data().posts)?d.data().posts:[];
+  COM=POSTS.map((p,i)=>({main:(saved[i]&&saved[i].main)||{},deputies:(saved[i]&&saved[i].deputies)||[]}));
+  renderCommittee();
+ });
+ db.collection('anjuman').doc('settings').onSnapshot(d=>{SET=d.exists?d.data():{};fillSettings()});
+}
+
+/* ---------- ট্যাব ---------- */
+function tab(n){
+ document.querySelectorAll('.pane').forEach((p,i)=>p.style.display=i===n?'block':'none');
+ document.querySelectorAll('.tabs button').forEach((b,i)=>b.classList.toggle('on',i===n));
+}
+
+/* ---------- কমিটি ---------- */
+function inp(pi,k,f,v,ph){
+ return `<input data-p="${pi}" data-k="${k}" data-f="${f}" value="${esc(v||'')}" placeholder="${ph}">`;
+}
+function renderCommittee(){
+ if(!COM)return;
+ $('cBox').innerHTML=POSTS.map((p,pi)=>{
+  const x=COM[pi]||{main:{},deputies:[]};
+  const deps=(x.deputies||[]).map((d,di)=>`<div class="crow">${inp(pi,di,'name',d.name,'নাম')}${inp(pi,di,'phone',d.phone,'ফোন')}${inp(pi,di,'photo',d.photo,'ছবির লিংক (https)')}<button class="del" onclick="delDep(${pi},${di})">মুছুন</button></div>`).join('');
+  return `<div class="card post">
+   <h4 class="ptitle">${p[0]}</h4>
+   <div class="sub">মূল পদ</div>
+   <div class="crow">${inp(pi,'main','name',x.main.name,'নাম')}${inp(pi,'main','phone',x.main.phone,'ফোন')}${inp(pi,'main','photo',x.main.photo,'ছবির লিংক (https)')}<span></span></div>
+   <div class="sub">${p[1]} (যতজন ইচ্ছা)</div>
+   ${deps}
+   <button class="btn o" style="margin-top:4px" onclick="addDep(${pi})">+ ${p[1]} যোগ করুন</button>
+  </div>`;
+ }).join('');
+}
+function collect(){
+ const out=POSTS.map(()=>({main:{},deputies:[]}));
+ document.querySelectorAll('#cBox [data-p]').forEach(el=>{
+  const pi=+el.dataset.p,k=el.dataset.k,f=el.dataset.f,v=el.value.trim();
+  if(k==='main')out[pi].main[f]=v;
+  else{const di=+k;out[pi].deputies[di]=out[pi].deputies[di]||{};out[pi].deputies[di][f]=v}
+ });
+ out.forEach(p=>p.deputies=p.deputies.filter(Boolean));
+ return out;
+}
+function addDep(pi){const c=collect();c[pi].deputies.push({name:'',phone:'',photo:''});COM=c;renderCommittee()}
+function delDep(pi,di){const c=collect();c[pi].deputies.splice(di,1);COM=c;renderCommittee()}
+async function saveCommittee(){
+ const c=collect().map(p=>({main:p.main,deputies:p.deputies.filter(d=>d&&d.name)}));
+ if(c.some(p=>p.main.name===undefined))return;
+ try{
+  await db.collection('anjuman').doc('committee').set({posts:c});
+  alert('কমিটি সেভ হয়েছে');
+ }catch(e){alert('সেভ হয়নি: '+e.message)}
+}
+
+/* ---------- সদস্য ---------- */
+function paidBoxes(paid={}){
+ return MONTHS.map(m=>`<label style="font-weight:400;color:var(--t)"><input type="checkbox" data-m="${m.key}" ${paid[m.key]?'checked':''}> ${m.label}</label>`).join('');
+}
+function openForm(id){
+ editId=id||null;
+ const m=id?MEM.find(x=>x.id===id)||{}:{};
+ $('fName').value=m.name||'';$('fPhone').value=m.phone||'';$('fDes').value=m.designation||'';
+ $('fChanda').value=m.chanda??'';$('fAddr').value=m.address||'';$('fNote').value=m.note||'';
+ $('fPaid').innerHTML=paidBoxes(m.paid||{});
+ $('formTtl').textContent=id?'সদস্য সম্পাদনা':'নতুন সদস্য যোগ';
+ $('form').style.display='block';$('fName').focus();
+}
+function closeForm(){$('form').style.display='none';editId=null}
+async function saveMember(){
+ const name=$('fName').value.trim();
+ if(!name){alert('নাম লিখুন');return}
+ const paid={};document.querySelectorAll('#fPaid input').forEach(c=>{if(c.checked)paid[c.dataset.m]=true});
+ const data={name,phone:$('fPhone').value.trim(),designation:$('fDes').value.trim(),address:$('fAddr').value.trim(),
+  chanda:Number($('fChanda').value)||0,note:$('fNote').value.trim(),paid};
+ try{
+  if(editId)await db.collection('anjuman_members').doc(editId).update(data);
+  else await db.collection('anjuman_members').add({...data,createdAt:Date.now()});
+  closeForm();
+ }catch(e){alert('সেভ হয়নি: '+e.message)}
+}
+async function delMember(id){
+ const m=MEM.find(x=>x.id===id);
+ if(confirm(`"${m.name}" কে মুছে ফেলবেন?`))await db.collection('anjuman_members').doc(id).delete();
+}
+async function togglePaid(id,key){
+ const m=MEM.find(x=>x.id===id);const paid={...(m.paid||{})};
+ if(paid[key])delete paid[key];else paid[key]=true;
+ await db.collection('anjuman_members').doc(id).update({paid});
+}
+function renderMembers(){
+ const q=$('search').value.trim().toLowerCase();
+ const list=MEM.filter(m=>(m.name+' '+(m.designation||'')+' '+(m.phone||'')).toLowerCase().includes(q));
+ $('mcount').textContent=nb(MEM.length);
+ $('mbody').innerHTML=list.map((m,i)=>`<tr>
+  <td>${nb(i+1)}</td>
+  <td class="nm"><b>${esc(m.name)}</b><div class="sm">${esc(m.designation||'')}${m.phone?' · '+esc(nb(m.phone)):''}</div></td>
+  <td>${nb(m.chanda||0)}</td>
+  ${MONTHS.map(x=>{const ok=m.paid&&m.paid[x.key];return `<td><button class="tg ${ok?'y':'n'}" onclick="togglePaid('${m.id}','${x.key}')">${ok?'✔':'✘'}</button></td>`}).join('')}
+  <td class="act"><button onclick="openForm('${m.id}')">সম্পাদনা</button> <button class="del" onclick="delMember('${m.id}')">মুছুন</button></td>
+ </tr>`).join('')||`<tr><td colspan="${MONTHS.length+4}" class="empty">কোনো সদস্য নেই</td></tr>`;
+ $('sumTr').innerHTML=`<td colspan="2" style="text-align:left">মাসভিত্তিক পরিশোধ (জন / টাকা)</td><td></td>`+MONTHS.map(x=>{
+  const p=MEM.filter(m=>m.paid&&m.paid[x.key]);const amt=p.reduce((s,m)=>s+(Number(m.chanda)||0),0);
+  return `<td>${nb(p.length)} জন<br>${nb(amt)} টাকা</td>`}).join('')+`<td></td>`;
+}
+
+/* ---------- সেটিংস ---------- */
+function fillSettings(){
+ if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#p2'))return;
+ $('sTitle').value=SET.title||'বাংলাদেশ আনজুমানে তালামীযে ইসলাম';
+ $('sSub').value=SET.subtitle||'আছিরগঞ্জ আলিম মাদ্রাসা শাখা';
+ $('sLogo').value=SET.logo||'';
+}
+async function saveSettings(){
+ await db.collection('anjuman').doc('settings').set({title:$('sTitle').value.trim(),subtitle:$('sSub').value.trim(),logo:$('sLogo').value.trim()});
+ alert('সেটিংস সেভ হয়েছে');
+}
+</script>
+</body></html>
