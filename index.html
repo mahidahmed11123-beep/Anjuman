@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>বাংলাদেশ আনজুমানে তালামীযে ইসলাম — আছিরগঞ্জ আলিম মাদ্রাসা শাখা</title>
+<meta name="theme-color" content="#0b4a38">
+<script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-firestore-compat.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0b4a38;--g2:#0f6149;--gs:#ecdcae;--gold:#b8892f;--bg:#f6f1e4;--card:#fffdf7;--b:#e4d9bd;--t:#22302a;--m:#6d766f;--red:#c0392b;--ok:#1b8a3a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font-family:'Noto Sans Bengali',sans-serif;font-size:14px}
+header{background:var(--g);color:#fff;text-align:center;padding:22px 16px 18px;border-bottom:4px solid var(--gold)}
+header .big{width:min(240px,70vw);height:min(240px,70vw);margin:0 auto;border-radius:20px;background:#fff;border:3px solid var(--gs);object-fit:contain;display:block;padding:8px}
+.phold{width:min(240px,70vw);height:min(240px,70vw);margin:0 auto;border-radius:20px;border:2px dashed var(--gs);display:grid;place-items:center;color:var(--gs);font-size:13px;padding:14px;box-sizing:border-box}
+.about{background:var(--card);border:1px solid var(--b);border-radius:14px;padding:16px;line-height:1.8;color:var(--t)}
+.about h3{margin:0 0 6px;font-family:'Noto Serif Bengali',serif;color:var(--g);font-size:16px}
+.about p{margin:0 0 10px}
+.about ul{margin:0;padding-left:20px}
+header h1{font-family:'Noto Serif Bengali',serif;font-size:19px;margin:10px 0 4px}
+header p{margin:0;color:var(--gs);font-size:14px}
+main{max-width:1100px;margin:auto;padding:16px}
+h2{font-family:'Noto Serif Bengali',serif;color:var(--g);font-size:18px;margin:22px 0 12px;display:flex;align-items:center;gap:8px}
+h2::after{content:"";flex:1;height:1px;background:var(--b)}
+.post{background:var(--card);border:1px solid var(--b);border-radius:14px;padding:14px;margin-bottom:12px}
+.post h3{margin:0 0 10px;font-family:'Noto Serif Bengali',serif;font-size:15px;color:var(--g);border-left:4px solid var(--gold);padding-left:8px}
+.mainRow{display:flex;justify-content:center}
+.pc{text-align:center;width:100%;max-width:240px}
+.pc .ph{width:76px;height:76px;margin:0 auto 6px;border-radius:50%;background:#eef3ef;border:2px solid var(--gs);display:grid;place-items:center;font-size:32px;overflow:hidden}
+.pc .ph img{width:100%;height:100%;object-fit:cover}
+.pc b{display:block;color:var(--g);font-size:14.5px}
+.pc a{display:inline-block;margin-top:4px;color:var(--t);text-decoration:none;font-size:13px}
+.pc.main .ph{width:92px;height:92px;border-color:var(--gold)}
+.nf{color:var(--m);font-size:13px;text-align:center;padding:8px}
+.depWrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:14px;padding-top:12px;border-top:1px dashed var(--b)}
+.dep{text-align:center;width:150px}
+.dep small{display:block;color:var(--gold);font-size:11.5px;font-weight:600;margin-top:2px}
+.dep .pc{max-width:150px}.dep .pc .ph{width:64px;height:64px;font-size:26px}.dep .pc b{font-size:13px}
+.bar{display:flex;gap:8px;margin-bottom:10px}
+.bar input{flex:1;padding:11px 12px;border:1px solid var(--b);border-radius:10px;font-family:inherit;font-size:14px;background:#fff}
+.note{font-size:12px;color:var(--m);margin:6px 0}
+.wrap{overflow-x:auto;border:1px solid var(--b);border-radius:12px;background:#fff}
+table{border-collapse:collapse;width:100%;min-width:980px}
+th,td{padding:8px 6px;border-bottom:1px solid #efe8d3;text-align:center;white-space:nowrap}
+th{background:var(--g);color:#fff;font-weight:600;font-size:12.5px}
+td.nm{text-align:left}
+td.nm b{color:var(--g)}
+td.nm small{display:block;color:var(--m);font-size:12px}
+tr:nth-child(even) td{background:#fbf8ef}
+a.tel{color:var(--g2);text-decoration:none;font-weight:600}
+.y{color:var(--ok);font-size:16px;font-weight:700}.n{color:var(--red);font-size:16px;font-weight:700}
+.cur{box-shadow:inset 0 0 0 2px var(--gold)}
+tfoot td{background:#eef4f0;font-size:12px;font-weight:700;color:var(--g)}
+.empty{text-align:center;color:var(--m);padding:22px}
+footer{text-align:center;color:var(--m);font-size:12px;padding:20px}
+.dl{display:flex;gap:8px;margin-top:10px}.dl button{flex:1;padding:12px 6px;border:0;border-radius:10px;background:var(--g);color:#fff;font:700 14px 'Noto Sans Bengali',sans-serif;cursor:pointer}
+.less{color:#d35400;font-weight:700}.more{color:#1f5fbf;font-weight:700}
+.post h3{user-select:none;-webkit-user-select:none;touch-action:manipulation}
+</style></head>
+<body>
+<header>
+ <img id="logo" class="big" alt="বাংলাদেশ আনজুমানে তালামীযে ইসলামিয়া লোগো" src="" style="display:none">
+ <div id="phold" class="phold">লোগো এখনো যোগ করা হয়নি।<br>এডমিন প্যানেল → সাইট সেটিংস থেকে যোগ করুন।</div>
+ <h1 id="title">বাংলাদেশ আনজুমানে তালামীযে ইসলাম</h1>
+ <p id="sub">আছিরগঞ্জ আলিম মাদ্রাসা শাখা</p>
+</header>
+
+<main>
+ <h2>সংগঠন পরিচিতি</h2>
+ <div class="about">
+  <p><b>বাংলাদেশ আনজুমানে তালামীযে ইসলামিয়া</b> একটি আদর্শভিত্তিক ইসলামি ছাত্রসংগঠন। এর মূল লক্ষ্য ছাত্রসমাজকে কুরআন ও সুন্নাহর আলোকে গড়ে তোলা।</p>
+  <p>এটি শুধু একটি সংগঠন নয়, নৈতিকতা, শালীনতা, দ্বীনি দায়িত্ব ও মানবতা গড়ে তোলার একটি প্রশিক্ষণকেন্দ্র।</p>
+  <h3>আমাদের উদ্দেশ্য</h3>
+  <ul><li>দ্বীনি চেতনায় আলোকিত ছাত্রসমাজ গড়ে তোলা</li><li>শিক্ষার্থীদের মধ্যে নৈতিক ও সামাজিক দায়িত্ববোধ জাগানো</li><li>সুসংগঠিত ও সময়োপযোগী কার্যক্রমের মাধ্যমে শিক্ষার্থীদের যুক্ত রাখা</li></ul>
+  <p style="margin:10px 0 0;font-size:12.5px;color:var(--m)">সংগঠনটি তার ৪৬তম প্রতিষ্ঠাবার্ষিকী পালন করেছে। আছিরগঞ্জ আলিম মাদ্রাসা শাখা তারই একটি অংশ।</p>
+ </div>
+
+ <h2>কমিটি</h2>
+ <div id="com"></div>
+
+ <h2>সদস্য তালিকা ও মাসিক চাঁদা</h2>
+ <div class="bar"><input id="q" type="text" placeholder="নাম, পদবি বা ফোন দিয়ে খুঁজুন..." oninput="render()"></div>
+ <div class="note">✔ = পরিশোধিত &nbsp; ✘ = বাকি &nbsp; সংখ্যা = কম/বেশি দেওয়া টাকা &nbsp;|&nbsp; বর্তমান মাস হলুদ বর্ডারে দেখানো হয়েছে</div>
+ <div class="wrap"><table>
+  <thead><tr><th>ক্রম</th><th style="text-align:left">নাম ও পদবি</th><th>ফোন</th><th>চাঁদা</th><th id="mh"></th></tr></thead>
+  <tbody id="tb"></tbody>
+  <tfoot><tr id="sumTr"></tr></tfoot>
+ </table></div>
+ <div class="note" id="total"></div>
+ <div class="dl"><button onclick="downloadImage()">🖼 পিকচার ডাউনলোড</button><button onclick="downloadPDF()">📄 পিডিএফ ডাউনলোড</button></div>
+</main>
+<footer>আছিরগঞ্জ আলিম মাদ্রাসা শাখা</footer>
+
+<script>
+if(typeof firebase==="undefined"){document.body.insertAdjacentHTML("afterbegin","<p style='color:#c0392b;padding:12px'>Firebase লোড হয়নি। ইন্টারনেট সংযোগ দেখুন।</p>")}
+firebase.initializeApp({apiKey:"AIzaSyC5yf99Pc3Qsd13usrBIVFDvvCEqZw9HTg",authDomain:"talamiz-e7f5c.firebaseapp.com",projectId:"talamiz-e7f5c",storageBucket:"talamiz-e7f5c.firebasestorage.app",messagingSenderId:"1090856064556",appId:"1:1090856064556:web:95f321efa65b222acbe389",measurementId:"G-4CCGM9LZ23"});
+const db=firebase.firestore(),$=id=>document.getElementById(id);
+const BD='০১২৩৪৫৬৭৮৯';
+const nb=v=>String(v??'').replace(/\d/g,x=>BD[x]);
+const en=v=>String(v??'').replace(/[০-৯]/g,x=>BD.indexOf(x));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const BNM=['জানু','ফেব্রু','মার্চ','এপ্রি','মে','জুন','জুলা','আগ','সেপ্টে','অক্টো','নভে','ডিসে'];
+const MONTHS=[];for(let i=0;i<12;i++){const d=new Date(2026,9+i,1);MONTHS.push({key:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`,label:BNM[d.getMonth()]+' '+nb(d.getFullYear())})}
+const now=new Date(),CUR=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+$('mh').outerHTML=MONTHS.map(m=>`<th class="${m.key===CUR?'cur':''}">${m.label}</th>`).join('');
+
+/* মাসের পরিশোধ: পুরোনো true = নির্ধারিত টাকা, নতুন {a:দেওয়া টাকা, d:তখনকার নির্ধারিত} */
+const pay=(m,k)=>{const v=m.paid&&m.paid[k];if(!v)return null;return v===true||(!v.a&&!v.d)?{a:Number(m.chanda)||0,d:Number(m.chanda)||0}:v};
+const mark=p=>!p?'✘':p.a===p.d?'✔':nb(p.a);
+/* কমিটির পদের ক্রম — অ্যাডমিন প্যানেলের সাথে মিল রাখতে হবে */
+const POSTS=[
+ ['সভাপতি','সহ-সভাপতি'],
+ ['সাধারণ সম্পাদক','সহ-সাধারণ সম্পাদক'],
+ ['সাংগঠনিক সম্পাদক','সহ-সাংগঠনিক সম্পাদক'],
+ ['প্রচার সম্পাদক','সহ-প্রচার সম্পাদক'],
+ ['অর্থ সম্পাদক','সহ-অর্থ সম্পাদক'],
+ ['অফিস সম্পাদক','সহ-অফিস সম্পাদক'],
+ ['প্রশিক্ষণ সম্পাদক','সহ-প্রশিক্ষণ সম্পাদক'],
+ ['শিক্ষা ও সাংস্কৃতিক সম্পাদক','সহ-শিক্ষা ও সাংস্কৃতিক সম্পাদক'],
+ ['তথ্য প্রযুক্তি সম্পাদক','সহ-তথ্য প্রযুক্তি সম্পাদক']
+];
+
+let MEM=[],COM=[],GEN=[];
+
+db.collection('anjuman').doc('settings').onSnapshot(d=>{
+ const s=d.exists?d.data():{};
+ if(s.title)$('title').textContent=s.title;
+ if(s.subtitle)$('sub').textContent=s.subtitle;
+ if(s.logo){$('logo').src=s.logo;$('logo').style.display='block';$('phold').style.display='none'}
+ document.title=(s.title||'আঞ্জুমান')+' — '+(s.subtitle||'');
+});
+let LEAD={};
+db.collection('anjuman').doc('leaders').onSnapshot(d=>{LEAD=d.exists?d.data():{};renderCommittee()});
+db.collection('anjuman').doc('committee').onSnapshot(d=>{
+ COM=d.exists&&Array.isArray(d.data().posts)?d.data().posts:[];
+ GEN=(d.exists&&d.data().members)||[];renderCommittee();
+});
+db.collection('anjuman_members').onSnapshot(s=>{
+ MEM=[];s.forEach(d=>MEM.push({id:d.id,...d.data()}));
+ MEM.sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));render();
+});
+
+function person(x,cls){
+ const tel=en(x.phone||'').replace(/[^\d+]/g,'');
+ return `<div class="pc ${cls}"><div class="ph">${x.photo?`<img src="${esc(x.photo)}" alt="">`:'👤'}</div>
+  <b>${esc(x.name)}</b>${tel?`<a href="tel:${esc(tel)}">📞 ${esc(nb(x.phone))}</a>`:''}</div>`;
+}
+/* পুরোনো 'নেতৃবৃন্দ' তথ্য (সভাপতি, সাধারণ সম্পাদক, অর্থ সম্পাদক) — কমিটি সেভ না হওয়া পর্যন্ত ফলব্যাক */
+const OLD_MAP={0:'president',1:'gs',4:'treasurer'};
+function renderCommittee(){
+ $('com').innerHTML=POSTS.map((p,i)=>{
+  let x=COM[i]||{main:{},deputies:[]};
+  if((!x.main||!x.main.name)&&OLD_MAP[i]&&LEAD[OLD_MAP[i]]&&LEAD[OLD_MAP[i]].name)x={...x,main:LEAD[OLD_MAP[i]]};
+  const deps=(x.deputies||[]).filter(d=>d&&d.name);
+  const main=x.main&&x.main.name?`<div class="mainRow">${person(x.main,'main')}</div>`:`<div class="nf">— নির্ধারিত হয়নি —</div>`;
+  return `<section class="post"><h3>${p[0]}</h3>${main}
+   ${deps.length?`<div class="depWrap">${deps.map(d=>`<div class="dep">${person(d,'')}<small>${p[1]}</small></div>`).join('')}</div>`:''}
+  </section>`;
+ }).join('')+(GEN.length?`<section class="post"><h3>সদস্য</h3><div class="depWrap">${GEN.map(d=>`<div class="dep">${person(d,'')}</div>`).join('')}</div></section>`:'');
+}
+
+function render(){
+ const q=$('q').value.trim().toLowerCase();
+ const list=MEM.filter(m=>(m.name+' '+(m.designation||'')+' '+(m.phone||'')).toLowerCase().includes(q));
+ $('tb').innerHTML=list.map((m,i)=>`<tr>
+  <td>${nb(i+1)}</td>
+  <td class="nm"><b>${esc(m.name)}</b>${m.designation?`<small>${esc(m.designation)}</small>`:''}</td>
+  <td>${m.phone?`<a class="tel" href="tel:${esc(en(m.phone).replace(/[^\d+]/g,''))}">${esc(nb(m.phone))}</a>`:'—'}</td>
+  <td>${nb(m.chanda||0)}</td>
+  ${MONTHS.map(x=>{const p=pay(m,x.key),cls=!p?'n':p.a===p.d?'y':p.a<p.d?'less':'more';return `<td class="${x.key===CUR?'cur':''}"><span class="${cls}">${mark(p)}</span></td>`}).join('')}
+ </tr>`).join('')||`<tr><td colspan="${MONTHS.length+4}" class="empty">কোনো তথ্য পাওয়া যায়নি</td></tr>`;
+ $('sumTr').innerHTML=`<td colspan="4" style="text-align:left">মাসভিত্তিক পরিশোধ (জন / টাকা)</td>`+MONTHS.map(x=>{
+  const p=MEM.filter(m=>m.paid&&m.paid[x.key]);const amt=p.reduce((s,m)=>s+pay(m,x.key).a,0);
+  return `<td class="${x.key===CUR?'cur':''}">${nb(p.length)} জন<br>${nb(amt)} টাকা</td>`}).join('');
+ $('total').textContent=`মোট সদস্য: ${nb(MEM.length)} জন`;
+}
+
+/* ---------- পিকচার ও পিডিএফ ডাউনলোড ---------- */
+const COLS=[60,330,180,90,...MONTHS.map(()=>90)],W=COLS.reduce((a,b)=>a+b,0)+40,RH=60,TOP=130;
+function sheet(from,to,withSum,fixedH){
+ const rows=MEM.slice(from,to);
+ const H=fixedH||TOP+RH*(rows.length+1+(withSum?1:0))+20;
+ const k=Math.min(2,16000/H,Math.sqrt(16e6/(W*H)));
+ const c=document.createElement('canvas');c.width=W*k;c.height=H*k;
+ const x=c.getContext('2d');x.scale(k,k);x.fillStyle='#fff';x.fillRect(0,0,W,H);
+ x.textBaseline='middle';x.textAlign='center';
+ const text=(t,cx,cy,w,size,color,bold)=>{x.fillStyle=color;x.font=`${bold?700:400} ${size}px 'Noto Sans Bengali',sans-serif`;x.fillText(t,cx,cy,w-8)};
+ text($('title').textContent,W/2,32,W,30,'#0b4a38',true);
+ text($('sub').textContent,W/2,72,W,22,'#22302a');
+ text('সদস্য তালিকা ও মাসিক চাঁদা  (✔ পরিশোধিত, ✘ বাকি)',W/2,108,W,19,'#6d766f');
+ let y=TOP;
+ const row=(cells,bg)=>{
+  let px=20;
+  cells.forEach((v,i)=>{
+   const w=COLS[i];x.fillStyle=bg;x.fillRect(px,y,w,RH);x.strokeStyle='#cfc5a8';x.strokeRect(px,y,w,RH);
+   const lines=v.t.split('\n');
+   lines.forEach((l,j)=>text(l,px+w/2,y+RH/2+(j-(lines.length-1)/2)*23,w,j&&i===1?15:18,v.c||'#22302a',v.b));
+   px+=w;
+  });y+=RH;
+ };
+ row(['ক্রম','নাম ও পদবি','ফোন','চাঁদা',...MONTHS.map(m=>m.label)].map(t=>({t,c:'#fff',b:true})),'#0b4a38');
+ rows.forEach((m,i)=>row([
+  {t:nb(from+i+1)},{t:m.name+(m.designation?'\n'+m.designation:''),b:true},{t:m.phone?nb(m.phone):'—'},{t:nb(m.chanda||0)},
+  ...MONTHS.map(mo=>{const p=pay(m,mo.key);return{t:mark(p),c:!p?'#c0392b':p.a===p.d?'#1b8a3a':p.a<p.d?'#d35400':'#1f5fbf',b:true}})
+ ],i%2?'#fbf8ef':'#fff'));
+ if(withSum)row(['','মোট পরিশোধ (জন / টাকা)','','',...MONTHS.map(mo=>{const p=MEM.filter(m=>m.paid&&m.paid[mo.key]);return nb(p.length)+' জন\n'+nb(p.reduce((s,m)=>s+pay(m,mo.key).a,0))+' টাকা'})].map(t=>({t:String(t),b:true})),'#eef4f0');
+ return c;
+}
+function save(blob,name){
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+}
+async function ready(){
+ if(!MEM.length){alert('তালিকায় কোনো সদস্য নেই');return false}
+ try{await Promise.all([400,700].map(w=>document.fonts.load(w+" 18px 'Noto Sans Bengali'",'আ')))}catch(e){}
+ return true;
+}
+async function downloadImage(){
+ if(!await ready())return;
+ sheet(0,MEM.length,true).toBlob(b=>save(b,'chanda-list.png'),'image/png');
+}
+async function downloadPDF(){
+ if(!await ready())return;
+ const PH=Math.round(W*595/842),PER=Math.floor((PH-TOP-20)/RH)-2,pages=[];
+ for(let i=0;i<MEM.length;i+=PER){
+  const c=sheet(i,i+PER,i+PER>=MEM.length,PH);
+  pages.push({w:c.width,h:c.height,data:atob(c.toDataURL('image/jpeg',0.92).split(',')[1])});
+ }
+ /* ছোট পিডিএফ ফাইল: প্রতি পাতায় একটি ছবি (A4 আড়াআড়ি) */
+ let pdf='%PDF-1.4\n';const at=[];
+ const obj=(n,body)=>{at[n]=pdf.length;pdf+=n+' 0 obj\n'+body+'\nendobj\n'};
+ obj(1,'<</Type/Catalog/Pages 2 0 R>>');
+ obj(2,`<</Type/Pages/Count ${pages.length}/Kids[${pages.map((p,i)=>(3+i*3)+' 0 R').join(' ')}]>>`);
+ pages.forEach((p,i)=>{
+  const n=3+i*3,draw='q 842 0 0 595 0 0 cm /I Do Q';
+  obj(n,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 842 595]/Resources<</XObject<</I ${n+2} 0 R>>>>/Contents ${n+1} 0 R>>`);
+  obj(n+1,`<</Length ${draw.length}>>\nstream\n${draw}\nendstream`);
+  obj(n+2,`<</Type/XObject/Subtype/Image/Width ${p.w}/Height ${p.h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${p.data.length}>>\nstream\n${p.data}\nendstream`);
+ });
+ const x=pdf.length,size=3+pages.length*3;
+ pdf+=`xref\n0 ${size}\n0000000000 65535 f \n`+at.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<</Size ${size}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`;
+ save(new Blob([Uint8Array.from(pdf,ch=>ch.charCodeAt(0))],{type:'application/pdf'}),'chanda-list.pdf');
+}
+</script>
+<script type="text/plain" id="adminSrc">
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>এডমিন প্যানেল — আঞ্জুমান আছিরগঞ্জ শাখা</title>
+<script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"><\/script>
+<script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-firestore-compat.js"><\/script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0b4a38;--gs:#ecdcae;--gold:#b8892f;--bg:#f4f6f4;--card:#fff;--b:#dfe5e0;--t:#22302a;--m:#6d766f;--red:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font-family:'Noto Sans Bengali',sans-serif;font-size:14px}
+header{background:var(--g);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px;border-bottom:3px solid var(--gold);flex-wrap:wrap}
+header b{font-size:16px;flex:1}
+header a{color:var(--gs);font-size:13px}
+header button{background:none;border:1px solid var(--gs);color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;font-family:inherit}
+main{max-width:1100px;margin:auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--b);border-radius:12px;padding:16px;margin-bottom:14px}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button{flex:1;min-width:120px;padding:10px;border:0;border-radius:9px;background:#e4ebe6;color:var(--m);font-weight:700;cursor:pointer;font-family:inherit}
+.tabs button.on{background:var(--g);color:#fff}
+.pane{display:none}
+.bar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+input,select,textarea{padding:9px 10px;border:1px solid var(--b);border-radius:8px;font-family:inherit;font-size:14px;background:#fff;min-width:0}
+input[type=text],input[type=email],input[type=password],input[type=number],input[type=tel],input[type=url]{width:100%}
+.bar input{flex:1;min-width:180px}
+.btn{background:var(--g);color:#fff;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;font-family:inherit;font-weight:700}
+.btn.o{background:#fff;color:var(--g);border:1px solid var(--g)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lab{font-size:12px;color:var(--m);font-weight:600;display:block;margin:0 0 3px}
+.wrap{overflow-x:auto;border:1px solid var(--b);border-radius:10px}
+table{border-collapse:collapse;width:100%;background:#fff;min-width:900px}
+th,td{border-bottom:1px solid var(--b);padding:6px 5px;text-align:center;white-space:nowrap}
+th{background:var(--g);color:#fff;font-weight:600}
+td.nm{text-align:left}
+.sm{font-size:11.5px;color:var(--m)}
+.tg{border:0;width:30px;height:28px;border-radius:6px;cursor:pointer;font-weight:700;font-size:14px}
+.tg.y{background:#e3f4e8;color:#1b8a3a}.tg.n{background:#fbe7e4;color:var(--red)}
+.act button{border:1px solid var(--b);background:#fff;border-radius:6px;padding:4px 8px;cursor:pointer;font-family:inherit;font-size:12px}
+.act .del,.del{color:var(--red);border:1px solid #f0c4bd;background:#fff;border-radius:6px;padding:6px 8px;cursor:pointer;font-family:inherit;font-size:12px}
+tfoot td{background:#eef4f0;font-size:11.5px;font-weight:700}
+.empty{text-align:center;color:var(--m);padding:20px}
+#login{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:16px}
+#login .card{width:min(380px,100%)}
+#lerr{color:var(--red);font-size:13px;min-height:18px;margin-top:8px}
+.hint{font-size:12px;color:var(--m);margin-top:6px}
+.post{border-left:4px solid var(--gold);padding-left:4px}
+.crow{display:grid;grid-template-columns:1fr 1fr 1.3fr 1fr auto;gap:6px;margin-bottom:6px}
+.crow input{width:100%}
+.ptitle{margin:0 0 8px;color:var(--g);font-size:15px}
+.sub{font-size:12px;color:var(--m);font-weight:600;margin:8px 0 4px}
+@media(max-width:600px){.crow{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}}
+.less{color:#d35400;font-weight:700}.more{color:#1f5fbf;font-weight:700}
+#pay{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:20px;z-index:9}
+#pay .card{width:min(320px,100%);margin:0}#pay .btn{width:100%;margin-top:8px}
+.tg{min-width:34px;width:auto}.tg.p{background:#fff1df}
+</style></head>
+<body>
+<div id="pay"><div class="card">
+ <b id="payTtl"></b><div class="sm" id="payDue" style="margin:4px 0 8px"></div>
+ <label class="lab">কত টাকা দিল?</label><input id="payAmt" type="number" inputmode="numeric" min="0">
+ <button class="btn" onclick="savePay(Number($('payAmt').value)||0)">সেভ করুন</button>
+ <button class="btn o" onclick="savePay(0)">বাকি (✘)</button>
+ <button class="btn o" onclick="closePay()">বাতিল</button>
+</div></div>
+<div id="app">
+<header><b>আঞ্জুমান — এডমিন প্যানেল</b><button onclick="parent.closeAdmin()">সাইট দেখুন</button></header>
+<main>
+ <div class="tabs">
+  <button class="on" onclick="tab(0)">কমিটি</button>
+  <button onclick="tab(1)">সদস্য ও চাঁদা</button>
+  <button onclick="tab(2)">সাইট সেটিংস</button>
+ </div>
+
+ <!-- ১. কমিটি -->
+ <section class="pane" id="p0" style="display:block">
+  <div class="card" style="background:#fdfbf4">
+   <b style="color:var(--g)">নিয়ম:</b> প্রতিটি পদে একজন <b>মূল</b> ব্যক্তি থাকবেন। তারপর যতজন ইচ্ছা সহ-পদ যোগ করা যাবে। খালি নাম সেভ হবে না।
+  </div>
+  <div id="cBox"></div>
+  <div class="card" style="text-align:center"><button class="btn" onclick="saveCommittee()">কমিটি সেভ করুন</button></div>
+ </section>
+
+ <!-- ২. সদস্য ও চাঁদা -->
+ <section class="pane" id="p1">
+  <div class="card">
+   <div class="bar">
+    <input id="search" type="text" placeholder="নাম, পদবি বা ফোন দিয়ে খুঁজুন..." oninput="renderMembers()">
+   </div>
+   <div id="form" class="card" style="display:none;background:#fbfdfb">
+    <h4 id="formTtl" style="margin:0 0 10px;color:var(--g)"></h4>
+    <div class="grid2">
+     <div><label class="lab">নাম *</label><input id="fName" type="text"></div>
+     <div><label class="lab">ফোন নম্বর</label><input id="fPhone" type="tel"></div>
+     <div><label class="lab">পদবি / দায়িত্ব</label><input id="fDes" type="text"></div>
+     <div><label class="lab">মাসিক চাঁদা (টাকা)</label><input id="fChanda" type="number" min="0"></div>
+     <div style="grid-column:1/-1"><label class="lab">ঠিকানা</label><input id="fAddr" type="text"></div>
+     <div style="grid-column:1/-1"><label class="lab">অন্যান্য তথ্য / মন্তব্য</label><input id="fNote" type="text"></div>
+    </div>
+    <label class="lab" style="margin-top:10px">পরিশোধিত মাসসমূহ</label>
+    <div id="fPaid" class="grid2" style="grid-template-columns:repeat(6,1fr);font-size:13px"></div>
+    <div style="margin-top:14px;display:flex;gap:8px">
+     <button class="btn" onclick="saveMember()">সেভ করুন</button>
+     <button class="btn o" onclick="closeForm()">বাতিল</button>
+    </div>
+   </div>
+   <div class="wrap" style="margin-top:10px"><table>
+    <thead><tr><th>ক্রম</th><th style="text-align:left">নাম</th><th>চাঁদা</th><th id="mh"></th><th>কার্যক্রম</th></tr></thead>
+    <tbody id="mbody"></tbody>
+    <tfoot><tr id="sumTr"></tr></tfoot>
+   </table></div>
+   <div class="hint">✔/✘ ঘরে ট্যাপ করে কত টাকা দিল তা লিখুন। মোট সদস্য: <b id="mcount">০</b></div>
+   <div class="bar" style="margin:12px 0 0"><button class="btn" style="flex:1" onclick="downloadImage()">🖼 পিকচার ডাউনলোড</button><button class="btn" style="flex:1" onclick="downloadPDF()">📄 পিডিএফ ডাউনলোড</button></div>
+  </div>
+ </section>
+
+ <!-- ৩. সেটিংস -->
+ <section class="pane" id="p2">
+  <div class="card">
+   <h3 style="margin-top:0;color:var(--g)">সাইটের সেটিংস</h3>
+   <label class="lab">সংগঠনের নাম</label><input id="sTitle" type="text">
+   <label class="lab" style="margin-top:10px">শাখার নাম</label><input id="sSub" type="text">
+   <label class="lab" style="margin-top:10px">লোগো / আইকনের ছবির লিংক (https)</label><input id="sLogo" type="url">
+   <div class="hint">আইকন বানানোর পর সেই ছবির লিংক এখানে বসালে সাইটে লোগো হিসেবে দেখাবে।</div>
+   <button class="btn" style="margin-top:12px" onclick="saveSettings()">সেভ করুন</button>
+  </div>
+ </section>
+</main>
+</div>
+
+<script>
+if(typeof firebase==="undefined"){document.body.insertAdjacentHTML("afterbegin","<p style='color:#c0392b;padding:12px'>Firebase লোড হয়নি। ইন্টারনেট সংযোগ বা ফাইলের সংযোগ দেখুন।</p>")}
+
+firebase.initializeApp({apiKey:"AIzaSyC5yf99Pc3Qsd13usrBIVFDvvCEqZw9HTg",authDomain:"talamiz-e7f5c.firebaseapp.com",projectId:"talamiz-e7f5c",storageBucket:"talamiz-e7f5c.firebasestorage.app",messagingSenderId:"1090856064556",appId:"1:1090856064556:web:da1e0e5d1fc547dfcbe389",measurementId:"G-E0WF7BEX88"});
+const db=firebase.firestore();
+const $=id=>document.getElementById(id);
+const BD='০১২৩৪৫৬৭৮৯';
+const nb=v=>String(v??'').replace(/\d/g,x=>BD[x]);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const BNM=['জানু','ফেব্রু','মার্চ','এপ্রি','মে','জুন','জুলা','আগ','সেপ্টে','অক্টো','নভে','ডিসে'];
+const MONTHS=[];for(let i=0;i<12;i++){const d=new Date(2026,9+i,1);MONTHS.push({key:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`,label:BNM[d.getMonth()]+' '+nb(d.getFullYear())})}
+$('mh').outerHTML=MONTHS.map(m=>`<th>${m.label}</th>`).join('');
+
+/* মাসের পরিশোধ: পুরোনো true = নির্ধারিত টাকা, নতুন {a:দেওয়া টাকা, d:তখনকার নির্ধারিত} */
+const pay=(m,k)=>{const v=m.paid&&m.paid[k];if(!v)return null;return v===true||(!v.a&&!v.d)?{a:Number(m.chanda)||0,d:Number(m.chanda)||0}:v};
+const mark=p=>!p?'✘':p.a===p.d?'✔':nb(p.a);
+/* কমিটির পদের ক্রম: [মূল পদ, সহ-পদ] */
+const POSTS=[
+ ['সভাপতি','সহ-সভাপতি'],
+ ['সাধারণ সম্পাদক','সহ-সাধারণ সম্পাদক'],
+ ['সাংগঠনিক সম্পাদক','সহ-সাংগঠনিক সম্পাদক'],
+ ['প্রচার সম্পাদক','সহ-প্রচার সম্পাদক'],
+ ['অর্থ সম্পাদক','সহ-অর্থ সম্পাদক'],
+ ['অফিস সম্পাদক','সহ-অফিস সম্পাদক'],
+ ['প্রশিক্ষণ সম্পাদক','সহ-প্রশিক্ষণ সম্পাদক'],
+ ['শিক্ষা ও সাংস্কৃতিক সম্পাদক','সহ-শিক্ষা ও সাংস্কৃতিক সম্পাদক'],
+ ['তথ্য প্রযুক্তি সম্পাদক','সহ-তথ্য প্রযুক্তি সম্পাদক']
+];
+
+let MEM=[],memReady=false,SET={},COM=null,listening=false,editId=null;
+
+/* ---------- ডেটা শোনা ---------- */
+function startListeners(){
+ if(listening)return;listening=true;
+ db.collection('anjuman_members').onSnapshot(s=>{
+  MEM=[];s.forEach(d=>MEM.push({id:d.id,...d.data()}));
+  MEM.sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));memReady=true;renderMembers();fillChanda();
+ });
+ db.collection('anjuman').doc('committee').onSnapshot(d=>{
+  const saved=d.exists&&Array.isArray(d.data().posts)?d.data().posts:[];
+  COM=POSTS.map((p,i)=>({main:(saved[i]&&saved[i].main)||{},deputies:(saved[i]&&saved[i].deputies)||[]}));
+  COM.push({main:{},deputies:(d.exists&&d.data().members)||[]});
+  renderCommittee();
+ });
+ db.collection('anjuman').doc('settings').onSnapshot(d=>{SET=d.exists?d.data():{};fillSettings()});
+}
+
+/* ---------- ট্যাব ---------- */
+function tab(n){
+ document.querySelectorAll('.pane').forEach((p,i)=>p.style.display=i===n?'block':'none');
+ document.querySelectorAll('.tabs button').forEach((b,i)=>b.classList.toggle('on',i===n));
+}
+
+/* ---------- কমিটি ---------- */
+function inp(pi,k,f,v,ph){
+ return `<input ${f==='mid'?'type="hidden" ':''}data-p="${pi}" data-k="${k}" data-f="${f}" value="${esc(v||'')}" placeholder="${ph}">`;
+}
+function money(pi,k,x){
+ const typed=x.chanda!==undefined,m=MEM.find(m=>m.id===x.mid);
+ const v=typed?x.chanda:(m?m.chanda:'');
+ return `<input data-p="${pi}" data-k="${k}" data-f="chanda" inputmode="numeric" value="${esc(v??'')}" placeholder="মাসিক চাঁদা (টাকা)" oninput="this.dataset.dirty=1" ${typed?'data-dirty="1"':''}>`;
+}
+function fillChanda(){
+ document.querySelectorAll('#cBox [data-f="chanda"]:not([data-dirty])').forEach(el=>{
+  const id=el.parentNode.querySelector('[data-f="mid"]').value,m=MEM.find(m=>m.id===id);
+  if(m&&el!==document.activeElement)el.value=m.chanda??'';
+ });
+}
+const num=v=>Number(String(v).replace(/[০-৯]/g,x=>BD.indexOf(x)).replace(/[^\d.]/g,''))||0;
+/* নির্ধারিত চাঁদা বদলালে আগের ✔ মাসগুলোর টাকা আগের মতোই থাকে */
+function freeze(m,next){
+ if(!m||!Number(m.chanda)||Number(m.chanda)===next)return m&&m.paid;
+ const paid={};for(const k in m.paid||{})paid[k]=pay(m,k);return paid;
+}
+function renderCommittee(){
+ if(!COM)return;
+ $('cBox').innerHTML=POSTS.map((p,pi)=>{
+  const x=COM[pi]||{main:{},deputies:[]};
+  const deps=(x.deputies||[]).map((d,di)=>`<div class="crow">${inp(pi,di,'name',d.name,'নাম')}${inp(pi,di,'phone',d.phone,'ফোন')}${inp(pi,di,'photo',d.photo,'ছবির লিংক (https)')}${money(pi,di,d)}<button class="del" onclick="delDep(${pi},${di})">মুছুন</button>${inp(pi,di,'mid',d.mid,'')}</div>`).join('');
+  return `<div class="card post">
+   <h4 class="ptitle">${p[0]}</h4>
+   <div class="sub">মূল পদ</div>
+   <div class="crow">${inp(pi,'main','name',x.main.name,'নাম')}${inp(pi,'main','phone',x.main.phone,'ফোন')}${inp(pi,'main','photo',x.main.photo,'ছবির লিংক (https)')}${money(pi,'main',x.main)}<span></span>${inp(pi,'main','mid',x.main.mid,'')}</div>
+   <div class="sub">${p[1]} (যতজন ইচ্ছা)</div>
+   ${deps}
+   <button class="btn o" style="margin-top:4px" onclick="addDep(${pi})">+ ${p[1]} যোগ করুন</button>
+  </div>`;
+ }).join('')+memberCard();
+}
+function memberCard(){
+ const pi=POSTS.length;
+ const rows=COM[pi].deputies.map((d,di)=>`<div class="crow">${inp(pi,di,'name',d.name,'নাম')}${inp(pi,di,'phone',d.phone,'ফোন')}${inp(pi,di,'photo',d.photo,'ছবির লিংক (https)')}${money(pi,di,d)}<button class="del" onclick="delDep(${pi},${di})">মুছুন</button>${inp(pi,di,'mid',d.mid,'')}</div>`).join('');
+ return `<div class="card post"><h4 class="ptitle">সদস্য</h4>${rows}<button class="btn o" onclick="addDep(${pi})">+ নতুন সদস্য</button></div>`;
+}
+function collect(){
+ const out=[...POSTS,0].map(()=>({main:{},deputies:[]}));
+ document.querySelectorAll('#cBox [data-p]').forEach(el=>{
+  if(el.dataset.f==='chanda'&&!el.dataset.dirty)return;
+  const pi=+el.dataset.p,k=el.dataset.k,f=el.dataset.f,v=el.value.trim();
+  if(k==='main')out[pi].main[f]=v;
+  else{const di=+k;out[pi].deputies[di]=out[pi].deputies[di]||{};out[pi].deputies[di][f]=v}
+ });
+ out.forEach(p=>p.deputies=p.deputies.filter(Boolean));
+ return out;
+}
+function addDep(pi){const c=collect();c[pi].deputies.push({name:'',phone:'',photo:''});COM=c;renderCommittee()}
+function delDep(pi,di){const c=collect();c[pi].deputies.splice(di,1);COM=c;renderCommittee()}
+/* সেভ করলে কমিটির সবাই চাঁদার তালিকায় যোগ হয়। আগের চাঁদার হিসাব অপরিবর্তিত থাকে */
+const digits=v=>String(v||'').replace(/[০-৯]/g,x=>BD.indexOf(x)).replace(/\D/g,'');
+const clean=v=>String(v||'').trim().replace(/\s+/g,' ').toLowerCase();
+async function saveCommittee(){
+ if(!memReady||!COM){alert('তথ্য লোড হচ্ছে, একটু পরে আবার চাপুন');return}
+ const c=collect().map(p=>({main:p.main,deputies:p.deputies.filter(d=>d&&d.name)}));
+ const col=db.collection('anjuman_members'),batch=db.batch(),found=new Map();
+ const same=(m,x)=>clean(m.name)===clean(x.name)||(digits(x.phone)&&digits(m.phone)===digits(x.phone));
+ const link=(x,role)=>{
+  if(!x||!x.name){if(x)delete x.mid;return}
+  let id=null;
+  const old=MEM.find(m=>m.id===x.mid);
+  if(old&&same(old,x))id=old.id;
+  if(!id)for(const [k,v] of found)if(same(v,x)&&clean(v.name)===clean(x.name)){id=k;break}
+  if(!id){const m=MEM.find(m=>clean(m.name)===clean(x.name)&&(!digits(x.phone)||!digits(m.phone)||digits(m.phone)===digits(x.phone)));if(m)id=m.id}
+  if(!id)id=col.doc().id;
+  x.mid=id;
+  const v=found.get(id)||{name:x.name,phone:'',roles:[]};
+  v.name=x.name;if(x.phone)v.phone=x.phone;
+  if(x.chanda!==undefined){if(x.chanda!=='')v.chanda=num(x.chanda);delete x.chanda}v.roles.push(role);found.set(id,v);
+ };
+ c.forEach((p,i)=>{
+  if(i<POSTS.length){link(p.main,POSTS[i][0]);p.deputies.forEach(d=>link(d,POSTS[i][1]))}
+  else p.deputies.forEach(d=>link(d,'সদস্য'));
+ });
+ let n=Date.now();
+ found.forEach((v,id)=>{
+  const old=MEM.find(m=>m.id===id);
+  const data={name:v.name,phone:v.phone||(old&&old.phone)||'',designation:[...new Set(v.roles)].join(', '),fromCom:true};
+  if(!old)Object.assign(data,{chanda:0,paid:{},createdAt:n++});
+  if(v.chanda!==undefined){data.chanda=v.chanda;if(old&&v.chanda!==(Number(old.chanda)||0))data.paid=freeze(old,v.chanda)}
+  batch.set(col.doc(id),data,{merge:true});
+ });
+ MEM.filter(m=>m.fromCom&&!found.has(m.id)).forEach(m=>batch.set(col.doc(m.id),{designation:''},{merge:true}));
+ const members=c.pop().deputies;
+ batch.set(db.collection('anjuman').doc('committee'),{posts:c,members});
+ try{await batch.commit();alert('কমিটি সেভ হয়েছে। চাঁদার তালিকাও আপডেট হয়েছে।')}
+ catch(e){alert('সেভ হয়নি: '+e.message)}
+}
+
+/* ---------- সদস্য ---------- */
+function paidBoxes(paid={}){
+ return MONTHS.map(m=>`<label style="font-weight:400;color:var(--t)"><input type="checkbox" data-m="${m.key}" ${paid[m.key]?'checked':''}> ${m.label}</label>`).join('');
+}
+function openForm(id){
+ editId=id||null;
+ const m=id?MEM.find(x=>x.id===id)||{}:{};
+ $('fName').value=m.name||'';$('fPhone').value=m.phone||'';$('fDes').value=m.designation||'';
+ $('fChanda').value=m.chanda??'';$('fAddr').value=m.address||'';$('fNote').value=m.note||'';
+ $('fPaid').innerHTML=paidBoxes(m.paid||{});
+ $('formTtl').textContent=id?'সদস্য সম্পাদনা':'নতুন সদস্য যোগ';
+ $('form').style.display='block';$('fName').focus();
+}
+function closeForm(){$('form').style.display='none';editId=null}
+async function saveMember(){
+ const name=$('fName').value.trim();
+ if(!name){alert('নাম লিখুন');return}
+ const old=MEM.find(x=>x.id===editId),due=Number($('fChanda').value)||0,kept=freeze(old,due)||{},paid={};
+ document.querySelectorAll('#fPaid input').forEach(c=>{if(c.checked)paid[c.dataset.m]=kept[c.dataset.m]||{a:due,d:due}});
+ const data={name,phone:$('fPhone').value.trim(),designation:$('fDes').value.trim(),address:$('fAddr').value.trim(),
+  chanda:Number($('fChanda').value)||0,note:$('fNote').value.trim(),paid};
+ try{
+  if(editId)await db.collection('anjuman_members').doc(editId).update(data);
+  else await db.collection('anjuman_members').add({...data,createdAt:Date.now()});
+  closeForm();
+ }catch(e){alert('সেভ হয়নি: '+e.message)}
+}
+async function delMember(id){
+ const m=MEM.find(x=>x.id===id);
+ if(confirm(`"${m.name}" কে মুছে ফেলবেন?`))await db.collection('anjuman_members').doc(id).delete();
+}
+let payAt=null;
+function openPay(id,key){
+ const m=MEM.find(x=>x.id===id),p=pay(m,key),due=p?p.d:Number(m.chanda)||0;
+ payAt={id,key,due};
+ $('payTtl').textContent=m.name+' · '+MONTHS.find(x=>x.key===key).label;
+ $('payDue').textContent='নির্ধারিত চাঁদা: '+nb(due)+' টাকা';
+ $('payAmt').value=p?p.a:(due||'');$('pay').style.display='flex';
+}
+function closePay(){$('pay').style.display='none';payAt=null}
+async function savePay(amount){
+ if(!payAt)return;
+ const {id,key,due}=payAt,m=MEM.find(x=>x.id===id),paid={...(m.paid||{})};
+ if(amount>0)paid[key]={a:amount,d:due};else delete paid[key];
+ closePay();
+ try{await db.collection('anjuman_members').doc(id).update({paid})}catch(e){alert('সেভ হয়নি: '+e.message)}
+}
+function renderMembers(){
+ const q=$('search').value.trim().toLowerCase();
+ const list=MEM.filter(m=>(m.name+' '+(m.designation||'')+' '+(m.phone||'')).toLowerCase().includes(q));
+ $('mcount').textContent=nb(MEM.length);
+ $('mbody').innerHTML=list.map((m,i)=>`<tr>
+  <td>${nb(i+1)}</td>
+  <td class="nm"><b>${esc(m.name)}</b><div class="sm">${esc(m.designation||'')}${m.phone?' · '+esc(nb(m.phone)):''}</div></td>
+  <td>${nb(m.chanda||0)}</td>
+  ${MONTHS.map(x=>{const p=pay(m,x.key),cls=!p?'n':p.a===p.d?'y':p.a<p.d?'p less':'p more';return `<td><button class="tg ${cls}" onclick="openPay('${m.id}','${x.key}')">${mark(p)}</button></td>`}).join('')}
+  <td class="act"><button onclick="openForm('${m.id}')">সম্পাদনা</button> <button class="del" onclick="delMember('${m.id}')">মুছুন</button></td>
+ </tr>`).join('')||`<tr><td colspan="${MONTHS.length+4}" class="empty">কোনো সদস্য নেই</td></tr>`;
+ $('sumTr').innerHTML=`<td colspan="2" style="text-align:left">মাসভিত্তিক পরিশোধ (জন / টাকা)</td><td></td>`+MONTHS.map(x=>{
+  const p=MEM.filter(m=>m.paid&&m.paid[x.key]);const amt=p.reduce((s,m)=>s+pay(m,x.key).a,0);
+  return `<td>${nb(p.length)} জন<br>${nb(amt)} টাকা</td>`}).join('')+`<td></td>`;
+}
+
+/* ---------- সেটিংস ---------- */
+function fillSettings(){
+ if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#p2'))return;
+ $('sTitle').value=SET.title||'বাংলাদেশ আনজুমানে তালামীযে ইসলাম';
+ $('sSub').value=SET.subtitle||'আছিরগঞ্জ আলিম মাদ্রাসা শাখা';
+ $('sLogo').value=SET.logo||'';
+}
+async function saveSettings(){
+ await db.collection('anjuman').doc('settings').set({title:$('sTitle').value.trim(),subtitle:$('sSub').value.trim(),logo:$('sLogo').value.trim()});
+ alert('সেটিংস সেভ হয়েছে');
+}
+/* ---------- পিকচার ও পিডিএফ ডাউনলোড ---------- */
+const COLS=[60,330,180,90,...MONTHS.map(()=>90)],W=COLS.reduce((a,b)=>a+b,0)+40,RH=60,TOP=130;
+function sheet(from,to,withSum,fixedH){
+ const rows=MEM.slice(from,to);
+ const H=fixedH||TOP+RH*(rows.length+1+(withSum?1:0))+20;
+ const k=Math.min(2,16000/H,Math.sqrt(16e6/(W*H)));
+ const c=document.createElement('canvas');c.width=W*k;c.height=H*k;
+ const x=c.getContext('2d');x.scale(k,k);x.fillStyle='#fff';x.fillRect(0,0,W,H);
+ x.textBaseline='middle';x.textAlign='center';
+ const text=(t,cx,cy,w,size,color,bold)=>{x.fillStyle=color;x.font=`${bold?700:400} ${size}px 'Noto Sans Bengali',sans-serif`;x.fillText(t,cx,cy,w-8)};
+ text($('sTitle').value,W/2,32,W,30,'#0b4a38',true);
+ text($('sSub').value,W/2,72,W,22,'#22302a');
+ text('সদস্য তালিকা ও মাসিক চাঁদা  (✔ পরিশোধিত, ✘ বাকি)',W/2,108,W,19,'#6d766f');
+ let y=TOP;
+ const row=(cells,bg)=>{
+  let px=20;
+  cells.forEach((v,i)=>{
+   const w=COLS[i];x.fillStyle=bg;x.fillRect(px,y,w,RH);x.strokeStyle='#cfc5a8';x.strokeRect(px,y,w,RH);
+   const lines=v.t.split('\n');
+   lines.forEach((l,j)=>text(l,px+w/2,y+RH/2+(j-(lines.length-1)/2)*23,w,j&&i===1?15:18,v.c||'#22302a',v.b));
+   px+=w;
+  });y+=RH;
+ };
+ row(['ক্রম','নাম ও পদবি','ফোন','চাঁদা',...MONTHS.map(m=>m.label)].map(t=>({t,c:'#fff',b:true})),'#0b4a38');
+ rows.forEach((m,i)=>row([
+  {t:nb(from+i+1)},{t:m.name+(m.designation?'\n'+m.designation:''),b:true},{t:m.phone?nb(m.phone):'—'},{t:nb(m.chanda||0)},
+  ...MONTHS.map(mo=>{const p=pay(m,mo.key);return{t:mark(p),c:!p?'#c0392b':p.a===p.d?'#1b8a3a':p.a<p.d?'#d35400':'#1f5fbf',b:true}})
+ ],i%2?'#fbf8ef':'#fff'));
+ if(withSum)row(['','মোট পরিশোধ (জন / টাকা)','','',...MONTHS.map(mo=>{const p=MEM.filter(m=>m.paid&&m.paid[mo.key]);return nb(p.length)+' জন\n'+nb(p.reduce((s,m)=>s+pay(m,mo.key).a,0))+' টাকা'})].map(t=>({t:String(t),b:true})),'#eef4f0');
+ return c;
+}
+function save(blob,name){
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+}
+async function ready(){
+ if(!MEM.length){alert('তালিকায় কোনো সদস্য নেই');return false}
+ try{await Promise.all([400,700].map(w=>document.fonts.load(w+" 18px 'Noto Sans Bengali'",'আ')))}catch(e){}
+ return true;
+}
+async function downloadImage(){
+ if(!await ready())return;
+ sheet(0,MEM.length,true).toBlob(b=>save(b,'chanda-list.png'),'image/png');
+}
+async function downloadPDF(){
+ if(!await ready())return;
+ const PH=Math.round(W*595/842),PER=Math.floor((PH-TOP-20)/RH)-2,pages=[];
+ for(let i=0;i<MEM.length;i+=PER){
+  const c=sheet(i,i+PER,i+PER>=MEM.length,PH);
+  pages.push({w:c.width,h:c.height,data:atob(c.toDataURL('image/jpeg',0.92).split(',')[1])});
+ }
+ /* ছোট পিডিএফ ফাইল: প্রতি পাতায় একটি ছবি (A4 আড়াআড়ি) */
+ let pdf='%PDF-1.4\n';const at=[];
+ const obj=(n,body)=>{at[n]=pdf.length;pdf+=n+' 0 obj\n'+body+'\nendobj\n'};
+ obj(1,'<</Type/Catalog/Pages 2 0 R>>');
+ obj(2,`<</Type/Pages/Count ${pages.length}/Kids[${pages.map((p,i)=>(3+i*3)+' 0 R').join(' ')}]>>`);
+ pages.forEach((p,i)=>{
+  const n=3+i*3,draw='q 842 0 0 595 0 0 cm /I Do Q';
+  obj(n,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 842 595]/Resources<</XObject<</I ${n+2} 0 R>>>>/Contents ${n+1} 0 R>>`);
+  obj(n+1,`<</Length ${draw.length}>>\nstream\n${draw}\nendstream`);
+  obj(n+2,`<</Type/XObject/Subtype/Image/Width ${p.w}/Height ${p.h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${p.data.length}>>\nstream\n${p.data}\nendstream`);
+ });
+ const x=pdf.length,size=3+pages.length*3;
+ pdf+=`xref\n0 ${size}\n0000000000 65535 f \n`+at.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<</Size ${size}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`;
+ save(new Blob([Uint8Array.from(pdf,ch=>ch.charCodeAt(0))],{type:'application/pdf'}),'chanda-list.pdf');
+}
+startListeners();
+<\/script>
+</body></html>
+</script>
+<script>
+/* "অর্থ সম্পাদক" লেখায় ৫ বার ট্যাপ করলে এডমিন প্যানেল খুলবে */
+let taps=0,last=0;
+document.getElementById('com').addEventListener('click',e=>{
+ const h=e.target.closest('h3');
+ if(!h||h.textContent.trim()!=='অর্থ সম্পাদক')return;
+ const t=Date.now();taps=t-last<1500?taps+1:1;last=t;
+ if(taps===5){taps=0;openAdmin()}
+});
+function openAdmin(){
+ if(document.getElementById('adminFrame'))return;
+ const f=document.createElement('iframe');f.id='adminFrame';
+ f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff;z-index:99';
+ f.srcdoc=document.getElementById('adminSrc').textContent.split('<\\/script').join('</scr'+'ipt');
+ document.body.appendChild(f);document.body.style.overflow='hidden';
+}
+function closeAdmin(){const f=document.getElementById('adminFrame');if(f)f.remove();document.body.style.overflow=''}
+</script>
+</body></html>
